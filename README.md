@@ -19,3 +19,5 @@ Gentoo is the heaviest species, with a mean body mass of 5076 g. Adelie (3701 g)
 ## Results
 
 `results/summary.csv` shows the mean, maximum and count of body mass for each species and sex. Males are heavier than females on average in all three species, and male Gentoo penguins are the heaviest group (mean 5484.8 g). The `flipper_zscore` column shows how far each flipper length is from the overall mean: a positive value is longer than average and a negative value is shorter.
+
+The z-score has no unit, so it can be compared with the z-score of another column, such as body mass.
