@@ -76,3 +76,9 @@ summary = df.groupby(["species", "sex"])["body_mass_g"].agg(["mean", "max", "cou
 os.makedirs("results", exist_ok=True)
 summary.to_csv("results/summary.csv")
 print("\nSummary saved to results/summary.csv:\n", summary)
+
+# ---------- 7. Z-score column ----------
+# How many standard deviations each flipper is above or below the mean
+flipper = df["flipper_length_mm"]
+df["flipper_zscore"] = (flipper - flipper.mean()) / flipper.std()
+print("\nFirst 5 flipper z-scores:\n", df["flipper_zscore"].head())
