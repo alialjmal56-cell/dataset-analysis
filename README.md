@@ -15,3 +15,7 @@ Install `pandas` and `numpy`, then run `python analysis.py`.
 ## Findings
 
 Gentoo is the heaviest species, with a mean body mass of 5076 g. Adelie (3701 g) and Chinstrap (3733 g) weigh almost the same. All 61 penguins above 5000 g are Gentoo. Adelie and Chinstrap are easier to tell apart by bill shape: the mean bill ratio is 2.12 for Adelie and 2.65 for Chinstrap. One limitation is that the species are not equally represented, because there are only 68 Chinstrap penguins.
+
+## Results
+
+`results/summary.csv` shows the mean, maximum and count of body mass for each species and sex. Males are heavier than females on average in all three species, and male Gentoo penguins are the heaviest group (mean 5484.8 g). The `flipper_zscore` column shows how far each flipper length is from the overall mean: a positive value is longer than average and a negative value is shorter.
