@@ -25,3 +25,14 @@ df = df.reset_index(drop=True)
 
 print("\nMissing values after cleaning:", df.isna().sum().sum())
 print("Shape after cleaning:", df.shape)
+
+# ---------- 3. Select and filter ----------
+# loc selects by label (the end label is included)
+print("\nloc:\n", df.loc[0:4, ["species", "island", "body_mass_g"]])
+
+# iloc selects by position (the end position is not included)
+print("\niloc:\n", df.iloc[0:5, 0:3])
+
+# Gentoo penguins heavier than 5000 g
+heavy_gentoo = df[(df["species"] == "Gentoo") & (df["body_mass_g"] > 5000)]
+print("\nGentoo penguins above 5000 g:", len(heavy_gentoo))
