@@ -46,3 +46,20 @@ print("\nTop 5 heaviest penguins:\n", heaviest[["species", "sex", "body_mass_g"]
 
 by_species = df.groupby("species")[["body_mass_g", "bill_ratio"]].agg(["mean", "count"])
 print("\nMean and count by species:\n", by_species.round(2))
+
+# ---------- 5. NumPy ----------
+mass = df["body_mass_g"].to_numpy()
+heaviest_position = mass.argmax()
+
+print("\nMean mass:", round(mass.mean(), 1))
+print("Standard deviation:", round(mass.std(), 1))
+print("Maximum:", mass.max(), "at row", heaviest_position)
+print("Heaviest penguin:", df.loc[heaviest_position, "species"])
+
+# Label every penguin using a 5000 g threshold
+size_label = np.where(mass > 5000, "heavy", "normal")
+print("Heavy penguins:", (size_label == "heavy").sum())
+
+# Normalize with broadcasting: the result has mean 0 and standard deviation 1
+mass_normalized = (mass - mass.mean()) / mass.std()
+print("First 5 normalized masses:", mass_normalized[:5].round(2))
