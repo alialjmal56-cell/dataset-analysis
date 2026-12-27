@@ -1,3 +1,5 @@
+import os
+
 import numpy as np
 import pandas as pd
 
@@ -67,3 +69,10 @@ print("First 5 normalized masses:", mass_normalized[:5].round(2))
 # Pandas divides by n - 1 (sample) and NumPy divides by n (population), so
 # Pandas gives 802.0 and NumPy gives 800.8. The gap is small because n is 342.
 print("Pandas std:", round(df["body_mass_g"].std(), 1), "NumPy std:", round(mass.std(), 1))
+
+# ---------- 6. Summary table ----------
+summary = df.groupby(["species", "sex"])["body_mass_g"].agg(["mean", "max", "count"]).round(1)
+
+os.makedirs("results", exist_ok=True)
+summary.to_csv("results/summary.csv")
+print("\nSummary saved to results/summary.csv:\n", summary)

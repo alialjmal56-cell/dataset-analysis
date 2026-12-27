@@ -1,0 +1,9 @@
+species,sex,mean,max,count
+Adelie,female,3368.8,3900.0,73
+Adelie,male,4043.5,4775.0,73
+Adelie,unknown,3540.0,4250.0,5
+Chinstrap,female,3527.2,4150.0,34
+Chinstrap,male,3939.0,4800.0,34
+Gentoo,female,4679.7,5200.0,58
+Gentoo,male,5484.8,6300.0,61
+Gentoo,unknown,4587.5,4875.0,4
