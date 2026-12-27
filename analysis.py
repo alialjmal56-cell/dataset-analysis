@@ -63,3 +63,7 @@ print("Heavy penguins:", (size_label == "heavy").sum())
 # Normalize with broadcasting: the result has mean 0 and standard deviation 1
 mass_normalized = (mass - mass.mean()) / mass.std()
 print("First 5 normalized masses:", mass_normalized[:5].round(2))
+
+# Pandas divides by n - 1 (sample) and NumPy divides by n (population), so
+# Pandas gives 802.0 and NumPy gives 800.8. The gap is small because n is 342.
+print("Pandas std:", round(df["body_mass_g"].std(), 1), "NumPy std:", round(mass.std(), 1))
