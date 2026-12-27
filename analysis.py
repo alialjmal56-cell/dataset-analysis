@@ -36,3 +36,13 @@ print("\niloc:\n", df.iloc[0:5, 0:3])
 # Gentoo penguins heavier than 5000 g
 heavy_gentoo = df[(df["species"] == "Gentoo") & (df["body_mass_g"] > 5000)]
 print("\nGentoo penguins above 5000 g:", len(heavy_gentoo))
+
+# ---------- 4. New column, sorting and grouping ----------
+# A high ratio means a long, thin bill. A low ratio means a short, deep bill.
+df["bill_ratio"] = df["bill_length_mm"] / df["bill_depth_mm"]
+
+heaviest = df.sort_values("body_mass_g", ascending=False).head(5)
+print("\nTop 5 heaviest penguins:\n", heaviest[["species", "sex", "body_mass_g"]])
+
+by_species = df.groupby("species")[["body_mass_g", "bill_ratio"]].agg(["mean", "count"])
+print("\nMean and count by species:\n", by_species.round(2))
